@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D), typeof(TouchingDirections), typeof(Damageable))]
 public class PlayerController : MonoBehaviour
 {
+    public static readonly string Tag = "Player";
+
     public float walkSpeed = 5f;
     public float runSpeed = 10f;
     public float jumpImpulse = 10f;
