@@ -97,6 +97,8 @@ private Vector2 walkDirectionVector = Vector2.right;
     {
      HasTarget = attackZone.detectedColliders.Count > 0;   
 
+     FlipDirectionBasedOnEnemyPosition();
+
      if(AttackCooldown > 0)
      {
      AttackCooldown -= Time.deltaTime;
@@ -121,5 +123,27 @@ private Vector2 walkDirectionVector = Vector2.right;
     {
         rb.velocity = new Vector2(knockback.x, rb.velocity.y + knockback.y);
     }
+
+    private void FlipDirectionBasedOnEnemyPosition()
+    {
+        if (!HasTarget)
+        {
+            return;
+        }
+
+        var collision = attackZone.detectedColliders[0];
+        Vector3 enemyDirection = (collision.transform.position - transform.position).normalized;
+        float result = Vector3.Dot(transform.right, enemyDirection);
+
+        if (result > 0.1f)
+        {
+            WalkDirection = WalkableDirection.Right;
+        }
+        else if (result < -0.1f)
+        {
+            WalkDirection = WalkableDirection.Left;
+        }
+    }
+
 }
 //ESTE ES EL CODIGO ORIGINAL POR SI LA CAGO
