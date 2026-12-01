@@ -21,6 +21,12 @@ public class AnimationStrings
     public static string hit = "hit";
     public static string lockVelocity = "lockVelocity";
     public static string attackCooldown = "attackCooldown";
+
+    public static string isFlying = "isFlying";
+
+    public static string attack1 = "attack1";
+    
+    public static string attack2 = "attack2";
 }
 
 
